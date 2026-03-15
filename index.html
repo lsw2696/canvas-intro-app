@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Interactive Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@100;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Pretendard', sans-serif; overflow-x: hidden; }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .canvas-gradient {
+            background: linear-gradient(135deg, #10a37f 0%, #059669 100%);
+        }
+        .step-active {
+            border-color: #10a37f;
+            background-color: #f0fdf4;
+            transform: scale(1.02);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-soft { animation: pulse-soft 2s infinite; }
+        .mockup-window {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism border-b border-slate-200 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 canvas-gradient rounded-lg flex items-center justify-center text-white font-bold">C</div>
+                <span class="text-xl font-bold tracking-tight">Canvas <span class="text-emerald-600">Lab</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+                <a href="#" class="hover:text-emerald-600 transition">가이드</a>
+                <a href="#" class="hover:text-emerald-600 transition">워크스페이스</a>
+                <a href="#" class="hover:text-emerald-600 transition">커뮤니티</a>
+            </div>
+            <button class="canvas-gradient text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg shadow-emerald-200">체험 시작하기</button>
+        </div>
+    </nav>
+
+    <!-- App Container -->
+    <main class="pt-28 pb-20 px-4 md:px-10 max-w-[1600px] mx-auto">
+        <div class="flex flex-col lg:flex-row gap-10">
+            
+            <!-- Left: Feature Navigation (Sidebar) -->
+            <div class="lg:w-1/3 flex flex-col gap-4">
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">기능 둘러보기</h1>
+                    <p class="text-slate-500">캔버스의 10가지 혁신적인 기능을 직접 선택해서 확인해보세요.</p>
+                </div>
+
+                <div id="feature-list" class="space-y-3 overflow-y-auto max-h-[600px] pr-2">
+                    <!-- Feature Items -->
+                    <button onclick="showFeature(1)" class="feature-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white transition-all hover:border-emerald-300 group step-active" data-id="1">
+                        <div class="flex gap-4 items-start">
+                            <span class="text-emerald-600 font-bold">01</span>
+                            <div>
+                                <h4 class="font-bold group-hover:text-emerald-700">실시간 인터랙티브 편집</h4>
+                                <p class="text-xs text-slate-500 mt-1">문서와 코드를 AI와 함께 실시간으로 수정합니다.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button onclick="showFeature(2)" class="feature-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white transition-all hover:border-emerald-300 group" data-id="2">
+                        <div class="flex gap-4 items-start">
+                            <span class="text-blue-600 font-bold">02</span>
+                            <div>
+                                <h4 class="font-bold group-hover:text-blue-700">즉각적인 라이브 미리보기</h4>
+                                <p class="text-xs text-slate-500 mt-1">작성 중인 결과물을 실시간 웹 뷰로 확인하세요.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button onclick="showFeature(3)" class="feature-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white transition-all hover:border-emerald-300 group" data-id="3">
+                        <div class="flex gap-4 items-start">
+                            <span class="text-amber-600 font-bold">03</span>
+                            <div>
+                                <h4 class="font-bold group-hover:text-amber-700">지능형 코드 디버깅</h4>
+                                <p class="text-xs text-slate-500 mt-1">오류를 스스로 찾고 최적의 코드를 제안합니다.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button onclick="showFeature(4)" class="feature-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white transition-all hover:border-emerald-300 group" data-id="4">
+                        <div class="flex gap-4 items-start">
+                            <span class="text-purple-600 font-bold">04</span>
+                            <div>
+                                <h4 class="font-bold group-hover:text-purple-700">다양한 파일 형식 생성</h4>
+                                <p class="text-xs text-slate-500 mt-1">MD, Py, JS, LaTeX 등 완벽한 포맷 지원.</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button onclick="showFeature(9)" class="feature-btn w-full text-left p-5 rounded-2xl border border-slate-200 bg-white transition-all hover:border-emerald-300 group" data-id="9">
+                        <div class="flex gap-4 items-start">
+                            <span class="text-cyan-600 font-bold">09</span>
+                            <div>
+                                <h4 class="font-bold group-hover:text-cyan-700">고성능 3D 시뮬레이션</h4>
+                                <p class="text-xs text-slate-500 mt-1">Three.js 기반의 입체적인 결과물 구현.</p>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <p class="text-center text-xs text-slate-400 py-4">... 그 외 10가지 강력한 기능 포함</p>
+                </div>
+            </div>
+
+            <!-- Right: Dynamic Display Area -->
+            <div class="lg:w-2/3">
+                <div class="mockup-window bg-white rounded-3xl border border-slate-200 h-full flex flex-col min-h-[700px]">
+                    <!-- Window Top Bar -->
+                    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                        </div>
+                        <div id="display-title" class="text-sm font-medium text-slate-400">canvas_preview.js</div>
+                        <div class="flex gap-4 text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                    </div>
+
+                    <!-- Display Content -->
+                    <div id="display-content" class="flex-grow p-8 flex flex-col items-center justify-center relative overflow-hidden">
+                        <!-- Initial Content: Feature 1 -->
+                        <div id="content-1" class="content-view w-full h-full flex flex-col">
+                            <div class="flex-grow flex flex-col items-center justify-center">
+                                <div class="bg-emerald-50 p-10 rounded-full mb-8">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-6xl text-emerald-600"></i>
+                                </div>
+                                <h2 class="text-4xl font-bold mb-4 text-center">실시간 인터랙티브 편집</h2>
+                                <p class="text-xl text-slate-600 text-center max-w-lg mx-auto">
+                                    "이 문장을 더 전문적으로 고쳐줘"라고 입력하면 캔버스가 즉시 내용을 업데이트합니다.
+                                </p>
+                            </div>
+                            <div class="bg-slate-900 rounded-xl p-6 text-emerald-400 font-mono text-sm relative">
+                                <div class="absolute -top-3 left-6 bg-emerald-600 text-white text-[10px] px-2 py-0.5 rounded">AI EDITING...</div>
+                                <p class="animate-pulse-soft">AI: 문맥을 파악하여 더 세련된 표현으로 수정을 완료했습니다.</p>
+                                <div class="mt-4 border-t border-slate-700 pt-4 text-slate-300 italic">
+                                    "캔버스는 단순한 도구가 아닌, 당신의 생각을 확장하는 동료입니다."
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Placeholder for other contents (Dynamic) -->
+                        <div id="content-2" class="content-view hidden w-full h-full flex flex-col items-center justify-center">
+                            <div class="w-full h-full border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center bg-slate-50 relative">
+                                <div class="text-center">
+                                    <div class="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                                        <i class="fa-solid fa-laptop-code"></i>
+                                    </div>
+                                    <h3 class="text-2xl font-bold mb-2">Live Preview Area</h3>
+                                    <p class="text-slate-500">작성한 코드가 실시간으로 웹사이트로 변하는 곳입니다.</p>
+                                </div>
+                                <div class="absolute top-4 right-4 bg-blue-600 text-white text-[10px] px-2 py-1 rounded-full uppercase tracking-widest font-bold">Preview Live</div>
+                            </div>
+                        </div>
+
+                        <div id="content-3" class="content-view hidden w-full h-full flex flex-col">
+                             <div class="flex-grow flex flex-col items-center justify-center">
+                                <i class="fa-solid fa-microchip text-7xl text-amber-500 mb-6"></i>
+                                <h3 class="text-3xl font-bold mb-4">Smart Debugging</h3>
+                                <div class="w-full max-w-md bg-slate-900 rounded-lg p-5 font-mono text-xs">
+                                    <div class="text-red-400 mb-2">✘ Error: Unexpected token at Line 42</div>
+                                    <div class="text-emerald-400 mb-2">✔ AI Fix: Corrected with proper syntax</div>
+                                    <div class="text-slate-500">Optimizing performance by 24%...</div>
+                                </div>
+                             </div>
+                        </div>
+                        
+                        <div id="content-9" class="content-view hidden w-full h-full flex flex-col items-center justify-center">
+                             <div class="w-64 h-64 bg-slate-800 rounded-lg flex items-center justify-center shadow-2xl animate-bounce">
+                                 <i class="fa-solid fa-cube text-8xl text-cyan-400"></i>
+                             </div>
+                             <p class="mt-10 text-slate-500 font-medium">Three.js 3D Rendering Preview</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Bar (Prompt Box) -->
+                    <div class="p-6 border-t border-slate-100 bg-slate-50 rounded-b-3xl">
+                        <div class="relative">
+                            <input type="text" placeholder="캔버스에게 요청하고 싶은 것을 입력해보세요..." class="w-full p-4 pr-16 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition shadow-inner">
+                            <button class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 canvas-gradient rounded-xl text-white">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Detailed Explanation (Section Upgrade) -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-4xl font-bold mb-4">캔버스가 바꾸는 창작의 미래</h2>
+                    <p class="text-slate-500 text-lg">단순히 보고 듣는 것에서 벗어나 실시간으로 '함께' 작업하는 가치</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="text-center px-6 py-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="text-3xl font-bold text-emerald-600">10x</div>
+                        <div class="text-xs text-slate-400">업무 속도 향상</div>
+                    </div>
+                    <div class="text-center px-6 py-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="text-3xl font-bold text-emerald-600">0</div>
+                        <div class="text-xs text-slate-400">설치 및 설정 비용</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100">
+                    <h4 class="text-xl font-bold mb-4 text-emerald-700">창작의 장벽 완화</h4>
+                    <p class="text-slate-600 leading-relaxed">복잡한 코딩 명령어를 외울 필요가 없습니다. "로그인 페이지 만들어줘"라는 한 문장이면 캔버스가 완벽한 결과물과 함께 실시간으로 이를 편집할 수 있는 환경을 제공합니다.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100">
+                    <h4 class="text-xl font-bold mb-4 text-emerald-700">신속한 피드백 루프</h4>
+                    <p class="text-slate-600 leading-relaxed">기존 작업 방식은 수정 요청과 반영 사이에 긴 시간이 필요했습니다. 캔버스는 사용자가 엔터를 누르는 즉시 결과물을 수정하며, 라이브 프리뷰를 통해 실시간 피드백을 제공합니다.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100">
+                    <h4 class="text-xl font-bold mb-4 text-emerald-700">검증된 데이터의 힘</h4>
+                    <p class="text-slate-600 leading-relaxed">구글 검색 엔진 연동 기능을 통해 AI가 범할 수 있는 정보 오류를 최소화합니다. 최신 트렌드와 뉴스 데이터를 즉각적으로 작업물에 반영하여 신뢰성을 확보합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-slate-50 border-t border-slate-200 text-center">
+        <p class="text-slate-400 text-sm">© 2025 AI Canvas Interactive Hub. Designed for seamless collaboration.</p>
+    </footer>
+
+    <script>
+        function showFeature(id) {
+            // Update Sidebar UI
+            document.querySelectorAll('.feature-btn').forEach(btn => {
+                btn.classList.remove('step-active');
+            });
+            document.querySelector(`[data-id="${id}"]`).classList.add('step-active');
+
+            // Update Display Content
+            document.querySelectorAll('.content-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            
+            const targetContent = document.getElementById(`content-${id}`);
+            if(targetContent) {
+                targetContent.classList.remove('hidden');
+            } else {
+                // Generic placeholder for other features
+                const defaultContent = document.getElementById('content-2');
+                defaultContent.classList.remove('hidden');
+            }
+
+            // Update Title
+            const titles = {
+                1: 'canvas_editing.js',
+                2: 'live_preview.html',
+                3: 'debugger.py',
+                4: 'export_data.md',
+                9: 'simulations_3d.js'
+            };
+            document.getElementById('display-title').textContent = titles[id] || 'canvas_preview.js';
+        }
+    </script>
+</body>
+</html>
